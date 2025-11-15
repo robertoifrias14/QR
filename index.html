@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Formulario de Contacto → QR / vCard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>Formulario de contacto y generando QR</h1>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:start">
+<form id="contactForm" novalidate>
+<div>
+<label for="fn">Nombre completo</label>
+<input id="fn" name="fn" required placeholder="" />
+</div>
+<div>
+<label for="org">Empresa</label>
+<input id="org" name="org" placeholder="" />
+</div>
+
+
+<div>
+<label for="title">apodo</label>
+<input id="title" name="title" placeholder="" />
+</div>
+<div>
+<label for="tel">Teléfono</label>
+<input id="tel" name="tel" placeholder="" />
+</div>
+
+
+<div>
+<label for="email">Correo electrónico</label>
+<input id="email" name="email" type="email" placeholder="" />
+</div>
+<div>
+<label for="url">Direccion URL</label>
+<input id="url" name="url" placeholder="">
+</div>
+
+
+<div class="full">
+<label for="adr">Dirección</label>
+<input id="adr" name="adr" placeholder="" />
+</div>
+
+
+<div class="full">
+<label for="note">Notas</label>
+<textarea id="note" name="note" placeholder=""></textarea>
+</div>
+
+
+<div class="full actions">
+<button type="submit">Enviar — Generar QR</button>
+<button id="clearBtn" type="button" class="ghost">Limpiar</button>
+
+</div>
+</form>
+
+
+<div class="right">
+<div class="qr-card">
+<div id="qrcode"></div>
+<a id="downloadVcf" class="download-link" href="#" download="contact.vcf" style="display:none">Descargar .vcf</a>
+</div>
+
+
+<div class="note" style="text-align:center">Escanea el QR para agregar al contacto en tu teléfono.</div>
+</div>
+</div>
+
+
+
+</div>
+
+
+<!-- Librería QR desde CDN (qrcodejs) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</html>
